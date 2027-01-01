@@ -52,20 +52,24 @@ class LibraryService:
 
         
         def search_books(self, query):
-        query = query.strip().lower()
-        scored = []
-        seen = set()
 
-        for copy in self.books.list():
-            book = copy.book
 
-            if book.isbn in seen:
-                continue
-            seen.add(book.isbn)
 
-            score = 0
-            title = book.title.lower()
-            author = book.author.lower()
+            
+            query = query.strip().lower()
+            scored = []
+            seen = set()
+
+            for copy in self.books.list():
+                book = copy.book
+
+                if book.isbn in seen:
+                    continue
+                seen.add(book.isbn)
+
+                score = 0
+                title = book.title.lower()
+                author = book.author.lower()
 
             if title == query:
                 score += 10
